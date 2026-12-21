@@ -6,3 +6,6 @@ pypdf
 sentence-transformers
 faiss-cpu
 numpy
+
+with open("requirements.txt", "r") as f:
+    print(f.read())
