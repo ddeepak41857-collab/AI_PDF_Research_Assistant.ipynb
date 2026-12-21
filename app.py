@@ -168,10 +168,10 @@ if question:
         # 11. Search Relevant Information
         # --------------------------------
             # Generate question embedding
-               question_embedding = model.encode([question])
-                  question_vector = np.array(
-                      question_embedding[0]
-                ).astype("float32")
+              question_embedding = model.encode([question])
+                 question_vector = np.array(
+    question_embedding[0]
+).astype("float32")
 
             # Calculate Euclidean distances
               distances = np.sum(
