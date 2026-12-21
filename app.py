@@ -158,34 +158,30 @@ if question:
         "Ask a question about your PDF..."
     )
 
-    if question:
-        st.session_state.messages.append({
-            "role": "user",
-            "content": question
-        })
+   
+if question:
 
-        # --------------------------------
-        # 11. Search Relevant Information
-        # --------------------------------
-            # Generate question embedding
-              question_embedding = model.encode([question])
-                 question_vector = np.array(
-    question_embedding[0]
-).astype("float32")
+    # Generate question embedding
+    question_embedding = model.encode([question])
 
-            # Calculate Euclidean distances
-              distances = np.sum(
-              (document_embeddings - question_vector) ** 2,
-              axis=1
-              )
+    question_vector = np.array(
+        question_embedding[0]
+    ).astype("float32")
 
-            # Find top 3 relevant chunks
-              top_indices = np.argsort(distances)[:3]
+    # Calculate Euclidean distances
+    distances = np.sum(
+        (document_embeddings - question_vector) ** 2,
+        axis=1
+    )
 
-            # Retrieve relevant information
-             context = "\n".join(
-             chunks[i] for i in top_indices
-            )
+    # Find top 3 relevant chunks
+    top_indices = np.argsort(distances)[:3]
+
+    # Retrieve relevant information
+    context = "\n".join(
+        chunks[i] for i in top_indices
+    )
+
 
 
 
