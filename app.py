@@ -189,57 +189,50 @@ if question:
         # 12. Prompt Engineering
         # --------------------------------
 
-        prompt = f"""
-        You are an AI PDF Research Assistant.
+        
+    # 12. Prepare Gemini Prompt
 
-        Answer the question using only
-        the information provided below.
+    prompt = f"""
+    You are an AI PDF Research Assistant.
 
-        If the answer is not available,
-        say information is not found
-        in the document.
+    Answer using only the PDF information below.
 
-        PDF Information:
-        {context}
+    If the answer is unavailable, say:
+    Information is not found in the document.
 
-        Conversation History:
-        {st.session_state.messages[-6:]}
+    PDF Information:
+    {context}
 
-        User Question:
-        {question}
+    Conversation History:
+    {st.session_state.messages[-6:]}
 
-        Give a clear and simple answer.
-        """
+    User Question:
+    {question}
 
-        # --------------------------------
-        # 13. Gemini API Integration
-        # --------------------------------
+    Give a clear and simple answer.
+    """
 
-        with st.chat_message("assistant"):
+    # 13. Gemini API Integration
 
-            with st.spinner("AI is generating an answer..."):
+    with st.chat_message("assistant"):
+        with st.spinner("AI is generating an answer..."):
+            try:
+                response = client.models.generate_content(
+                    model="gemini-2.5-flash",
+                    contents=prompt
+                )
 
-                try:
+                answer = response.text or "No answer was generated."
 
-                    response = client.models.generate_content(
-                        model="gemini-2.5-flash",
-                        contents=prompt
-                    )
+                st.markdown(answer)
 
-                    answer = response.text or (
-                        "No answer was generated."
-                    )
+                st.session_state.messages.append({
+                    "role": "assistant",
+                    "content": answer
+                })
 
-                    st.markdown(answer)
-
-                    st.session_state.messages.append({
-                        "role": "assistant",
-                        "content": answer
-                    })
-
-                except Exception as e:
-
-                    st.error(f"API Error: {e}")
+            except Exception as e:
+                st.error(f"API Error: {e}")
 
     # --------------------------------
     # 14. Clear Chat History
