@@ -1,10 +1,6 @@
-
-
 import streamlit as st
 import os
 import numpy as np
-
-
 from pypdf import PdfReader
 from sentence_transformers import SentenceTransformer
 from google import genai
