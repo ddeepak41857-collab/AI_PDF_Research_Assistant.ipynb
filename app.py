@@ -3,7 +3,7 @@
 import streamlit as st
 import os
 import numpy as np
-import faiss
+
 
 from pypdf import PdfReader
 from sentence_transformers import SentenceTransformer
@@ -115,17 +115,13 @@ if uploaded_file:
             embeddings
         ).astype("float32")
 
-    # --------------------------------
-    # 7. Create FAISS Database
-    # --------------------------------
+    # Store embeddings using NumPy
+document_embeddings = np.array(
+    embeddings
+).astype("float32")
 
-    index = faiss.IndexFlatL2(
-        embeddings.shape[1]
-    )
+st.success("Document database created successfully!")
 
-    index.add(embeddings)
-
-    st.success("Document processing completed!")
 
     # --------------------------------
     # 8. Conversation Management
@@ -166,18 +162,28 @@ if uploaded_file:
         # 11. Search Relevant Information
         # --------------------------------
 
-        question_embedding = model.encode([question])
+       
+# Generate question embedding
+question_embedding = model.encode([question])
 
-        distances, indices = index.search(
-            np.array(question_embedding).astype("float32"),
-            min(3, len(chunks))
-        )
+question_vector = np.array(
+    question_embedding[0]
+).astype("float32")
 
-        context = "\n".join(
-            chunks[i]
-            for i in indices[0]
-            if i != -1
-        )
+# Calculate Euclidean distances
+distances = np.sum(
+    (document_embeddings - question_vector) ** 2,
+    axis=1
+)
+
+# Find top 3 relevant chunks
+top_indices = np.argsort(distances)[:3]
+
+# Retrieve relevant information
+context = "\n".join(
+    chunks[i] for i in top_indices
+)
+
 
         # --------------------------------
         # 12. Prompt Engineering
