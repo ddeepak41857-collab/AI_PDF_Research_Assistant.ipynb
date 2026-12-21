@@ -121,10 +121,6 @@ document_embeddings = np.array(
 ).astype("float32")
 
 st.success("Document database created successfully!")
-
-
-    
-
 # -------------------------------
 # 8. Conversation Management
 # -------------------------------
@@ -136,14 +132,10 @@ st.success("Document database created successfully!")
     for message in st.session_state.messages:
         with st.chat_message(message["role"]):
             st.markdown(message["content"])
-
-    
-
-    # --------------------------------
-    # 10. Ask Questions
-    # --------------------------------
-
-        # Ask Questions
+ # --------------------------------
+ # 10. Ask Questions
+ # --------------------------------
+    # Ask Questions
     question = st.chat_input(
         "Ask a question about your PDF..."
     )
@@ -157,20 +149,17 @@ st.success("Document database created successfully!")
         # --------------------------------
         # 11. Search Relevant Information
         # --------------------------------
+            # Generate question embedding
+              question_embedding = model.encode([question])
+                 question_vector = np.array(
+                       question_embedding[0]
+               ).astype("float32")
 
-       
-# Generate question embedding
-question_embedding = model.encode([question])
-
-question_vector = np.array(
-    question_embedding[0]
-).astype("float32")
-
-# Calculate Euclidean distances
-distances = np.sum(
-    (document_embeddings - question_vector) ** 2,
-    axis=1
-)
+            # Calculate Euclidean distances
+               distances = np.sum(
+                 (document_embeddings - question_vector) ** 2,
+                    axis=1
+               )
 
 # Find top 3 relevant chunks
 top_indices = np.argsort(distances)[:3]
