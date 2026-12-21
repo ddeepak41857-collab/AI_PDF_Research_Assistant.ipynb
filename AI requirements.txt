@@ -1,9 +1,10 @@
 
 streamlit
 google-genai
-pypdf
+pypdf==5.9.0
 sentence-transformers
 numpy
+
 
 
 
