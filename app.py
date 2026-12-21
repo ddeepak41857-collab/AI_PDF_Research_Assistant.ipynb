@@ -117,17 +117,39 @@ document_embeddings = np.array(
 ).astype("float32")
 
 st.success("Document database created successfully!")
+
 # -------------------------------
 # 8. Conversation Management
 # -------------------------------
-    if "messages" not in st.session_state:
-        st.session_state.messages = []
-# -----------------------------------
+
+if "messages" not in st.session_state:
+    st.session_state.messages = []
+
+# -------------------------------
 # 9. Display Chat History
-# -----------------------------------
-    for message in st.session_state.messages:
-        with st.chat_message(message["role"]):
-            st.markdown(message["content"])
+# -------------------------------
+
+for message in st.session_state.messages:
+    with st.chat_message(message["role"]):
+        st.markdown(message["content"])
+
+# -------------------------------
+# 10. Ask Questions
+# -------------------------------
+
+question = st.chat_input(
+    "Ask a question about your PDF..."
+)
+
+if question:
+    st.session_state.messages.append({
+        "role": "user",
+        "content": question
+    })
+
+    with st.chat_message("user"):
+        st.markdown(question)
+
  # --------------------------------
  # 10. Ask Questions
  # --------------------------------
